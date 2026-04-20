@@ -6,12 +6,17 @@ import { useState } from 'react';
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const handleContactClick = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+    setIsOpen(false)
+  }
+
   const navLinks = [
     { label: 'Solutions', href: '#solutions' },
     { label: 'Services', href: '#services' },
     { label: 'Projects', href: '#projects' },
     { label: 'Pricing', href: '#pricing' },
-    { label: 'Resources', href: '#resources' },
+    { label: 'Contact Us', href: '#contact' },
     { label: 'Team', href: '#team' },
   ];
 
@@ -46,7 +51,10 @@ export function Navigation() {
 
           {/* CTA Button with Premium Styling */}
           <div className="hidden md:block">
-            <button className="px-6 py-2 bg-gradient-to-r from-primary to-secondary text-primary-foreground rounded-full font-medium hover:shadow-lg hover:shadow-primary/40 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5">
+            <button 
+              onClick={handleContactClick}
+              className="px-6 py-2 bg-gradient-to-r from-primary to-secondary text-primary-foreground rounded-full font-medium hover:shadow-lg hover:shadow-primary/40 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 cursor-pointer"
+            >
               Contact Us
             </button>
           </div>
@@ -77,7 +85,10 @@ export function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <button className="w-full px-4 py-2 bg-primary text-primary-foreground rounded-full font-medium hover:bg-primary/90 transition-colors">
+            <button 
+              onClick={handleContactClick}
+              className="w-full px-4 py-2 bg-primary text-primary-foreground rounded-full font-medium hover:bg-primary/90 transition-colors cursor-pointer"
+            >
               Contact Us
             </button>
           </div>

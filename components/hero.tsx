@@ -1,15 +1,26 @@
 'use client'
 
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
+import { LampContainer } from './ui/lamp'
+// import LampDemo from './ui/lamp-demo'
 
 export function Hero() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.3 })
 
+  const handleGetStarted = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const handleScheduleDemo = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <section
       ref={ref}
-      className="relative min-h-auto mt-[10vh] md:mt-[20vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-background to-background"
+      className="relative min-h-auto mt-[10vh] md:mt-[15vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-background to-background"
     >
+
       {/* Video Background Overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-background via-background/80 to-background z-10" />
@@ -21,16 +32,26 @@ export function Hero() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 z-20">
-        <div className="text-center space-y-8">
+
+
+        <div className="text-center space-y-8 relative z-20">
+          {/* LIGHT EFFECT */}
+          <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-full">
+            <LampContainer>
+              <div /> {/* empty placeholder */}
+            </LampContainer>
+          </div>
+
+
           {/* Badge with Animation */}
-          <div className={`inline-block transform transition-all duration-700 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
+          {/* <div className={`inline-block mt-[10vh] transform transition-all duration-700 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
             <div className="px-4 py-2 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-sm hover:border-primary/60 transition-all hover:shadow-lg hover:shadow-primary/20">
               <p className="text-sm font-medium text-primary animate-pulse">✨ Trusted by 500+ Enterprise Clients</p>
             </div>
-          </div>
+          </div> */}
 
           {/* Main Heading with Gradient Text */}
-          <div className="space-y-6">
+          <div className="space-y-6 mt-[15vh]">
             <div
               className={`transform transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 }`}
@@ -58,10 +79,16 @@ export function Hero() {
 
           {/* CTA Buttons with Premium Styling */}
           <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 transform transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            <button className="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-primary-foreground rounded-lg font-semibold hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 transform hover:scale-105 hover:translate-y-[-2px]">
+            <button
+              onClick={handleGetStarted}
+              className="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-primary-foreground rounded-lg font-semibold hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 transform hover:scale-105 hover:translate-y-[-2px] cursor-pointer"
+            >
               Get Started Today
             </button>
-            <button className="px-8 py-4 border border-primary/30 text-primary rounded-lg font-semibold bg-transparent hover:bg-primary/10 hover:border-primary/60 transition-all duration-300 backdrop-blur-sm">
+            <button
+              onClick={handleScheduleDemo}
+              className="px-8 py-4 border border-primary/30 text-primary rounded-lg font-semibold bg-transparent hover:bg-primary/10 hover:border-primary/60 transition-all duration-300 backdrop-blur-sm cursor-pointer"
+            >
               Schedule Demo
             </button>
           </div>

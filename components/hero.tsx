@@ -36,7 +36,7 @@ export function Hero() {
 
         <div className="text-center space-y-8 relative z-20">
           {/* LIGHT EFFECT */}
-          <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-full">
+          <div className="absolute -top-[4vh] md:-top-[1vh] left-1/2 -translate-x-1/2 z-10 pointer-events-none w-[10vw] md:w-full">
             <LampContainer>
               <div /> {/* empty placeholder */}
             </LampContainer>
@@ -81,13 +81,13 @@ export function Hero() {
           <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 transform transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <button
               onClick={handleGetStarted}
-              className="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-primary-foreground rounded-lg font-semibold hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 transform hover:scale-105 hover:translate-y-[-2px] cursor-pointer"
+              className="px-8 py-4 text-white bg-gradient-to-r from-primary to-secondary text-primary-foreground rounded-lg font-semibold hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 transform hover:scale-105 hover:translate-y-[-2px] cursor-pointer"
             >
               Get Started Today
             </button>
             <button
               onClick={handleScheduleDemo}
-              className="px-8 py-4 border border-primary/30 text-primary rounded-lg font-semibold bg-transparent hover:bg-primary/10 hover:border-primary/60 transition-all duration-300 backdrop-blur-sm cursor-pointer"
+              className="px-8 py-4 border border-primary text-primary rounded-lg font-semibold bg-transparent hover:bg-primary/10 hover:border-primary/60 transition-all duration-300 backdrop-blur-sm cursor-pointer"
             >
               Schedule Demo
             </button>

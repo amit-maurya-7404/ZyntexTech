@@ -9,7 +9,7 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'TechCore | Enterprise IT Solutions',
+  title: 'Zyntex Tech | Enterprise IT Solutions',
   description: 'Enterprise-grade IT solutions for businesses. Cloud infrastructure, cybersecurity, digital transformation, and managed services.',
   generator: 'v0.app',
   icons: {

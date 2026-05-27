@@ -8,87 +8,50 @@ export function Projects() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
   const [activeCategory, setActiveCategory] = useState('all');
 
-  const categories = ['all', 'Web Design', 'UI/UX', 'Branding', 'SEO', 'Automation']
+  // const categories = ['all', 'Web Development', 'UI/UX', 'SEO', ' AI Automation']
 
   const projectsData = [
     {
       id: 1,
-      title: 'Travel Agency Website',
-      category: 'Web Design',
-      image: '/images/projects/travel-website.png',
-      client: 'Chalte Hai Yaar',
-      year: '2025',
-      challenge: 'No online presence and manual booking process',
+      title: 'Wanderphilia',
+      category: 'Web Development',
+      image: '/images/wanderphilia_zyntex.png',
+      client: 'Travel Company',
+      // year: '2025',
+      challenge: 'Full Funtional web application for booking trips',
       solution: 'Designed and developed a modern website with booking system and WhatsApp integration',
       results: ['3x more inquiries', 'Online bookings started', 'Improved brand trust'],
       technologies: ['Next.js', 'Tailwind', 'WhatsApp API'],
-      liveUrl: 'https://example.com/travel',
+      liveUrl: 'https://wanderphilia.com/',
     },
     {
       id: 2,
-      title: 'Fitness Brand UI Redesign',
-      category: 'UI/UX',
-      image: '/images/thetaxsearch_ss.png',
-      client: 'Fitness Coach',
-      year: '2025',
+      title: 'theTaxSearch',
+      category: 'Web Development',
+      image: '/images/thetaxsearch_zyntex.png',
+      client: 'Tax Compliance Services',
+      // year: '2025',
       challenge: 'Low conversion due to poor user experience',
       solution: 'Redesigned landing page with modern UI and better user flow',
       results: ['40% higher conversions', 'Better engagement', 'Modern brand look'],
       technologies: ['Figma', 'UI/UX', 'Prototyping'],
-      liveUrl: 'https://example.com/fitness',
+      liveUrl: 'https://www.thetaxsearch.com/',
     },
-    {
-      id: 3,
-      title: 'Instagram Brand Kit',
-      category: 'Branding',
-      image: '/images/projects/branding.png',
-      client: 'Startup Brand',
-      year: '2024',
-      challenge: 'No consistent brand identity',
-      solution: 'Created logo, color palette, and social media design system',
-      results: ['Professional look', 'Better engagement', 'Stronger brand recall'],
-      technologies: ['Photoshop', 'Illustrator', 'Canva'],
-      liveUrl: 'https://example.com/branding',
-    },
+
     {
       id: 4,
-      title: 'SEO Growth Project',
-      category: 'SEO',
-      image: '/images/projects/seo.png',
-      client: 'Local Business',
-      year: '2024',
+      title: 'The Hideout Hiraeth',
+      category: 'Web Development',
+      image: '/images/THH.png',
+      client: 'Homestay business in Manali',
+      // year: '2024',
       challenge: 'No visibility on Google',
       solution: 'Optimized website SEO and created content strategy',
       results: ['Top rankings on keywords', '2x organic traffic', 'More leads'],
-      technologies: ['SEO Tools', 'Content Strategy'],
-      liveUrl: 'https://example.com/seo',
+      technologies: ['SEO Tools', 'Content Strategy', 'Payment Integration'],
+      liveUrl: '',
     },
-    {
-      id: 5,
-      title: 'WhatsApp Automation System',
-      category: 'Automation',
-      image: '/images/projects/automation.png',
-      client: 'Service Business',
-      year: '2025',
-      challenge: 'Manual lead handling and slow response time',
-      solution: 'Built automated WhatsApp response and lead capture system',
-      results: ['Instant replies', 'Higher conversion rate', 'Time saved'],
-      technologies: ['Automation Tools', 'API Integration'],
-      liveUrl: 'https://example.com/automation',
-    },
-    {
-      id: 6,
-      title: 'Landing Page Funnel',
-      category: 'Web Design',
-      image: '/images/projects/funnel.png',
-      client: 'Digital Product Seller',
-      year: '2025',
-      challenge: 'Low sales from ads traffic',
-      solution: 'Designed high-converting landing page with funnel flow',
-      results: ['2x sales increase', 'Better ROI', 'Improved conversions'],
-      technologies: ['Next.js', 'UI/UX', 'Funnels'],
-      liveUrl: 'https://example.com/funnel',
-    },
+
   ]
 
   const filteredProjects = activeCategory === 'all'
@@ -114,7 +77,7 @@ export function Projects() {
             <span className="text-sm font-semibold text-primary">🎯 Our Portfolio</span>
           </div>
           <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-4 leading-tight">
-            Projects That 
+            Projects That
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
               Made an Impact
             </span>
@@ -125,7 +88,7 @@ export function Projects() {
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-3 mb-16">
+        {/* <div className="flex flex-wrap justify-center gap-3 mb-16">
           {categories.map((category) => (
             <button
               key={category}
@@ -138,7 +101,7 @@ export function Projects() {
               {category.charAt(0).toUpperCase() + category.slice(1)}
             </button>
           ))}
-        </div>
+        </div> */}
 
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
@@ -146,9 +109,8 @@ export function Projects() {
             <div
               key={project.id}
               onClick={() => handleProjectClick(project.liveUrl)}
-              className={`group h-full bg-card/30 backdrop-blur-sm border border-border rounded-2xl overflow-hidden hover:border-primary/60 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-3 transform cursor-pointer ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
+              className={`group h-full bg-card/30 backdrop-blur-sm border border-border rounded-2xl overflow-hidden hover:border-primary/60 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-3 transform cursor-pointer ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                }`}
               style={{
                 transitionDelay: isVisible ? `${index * 50}ms` : '0ms',
               }}
@@ -166,18 +128,18 @@ export function Projects() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent group-hover:from-primary/40 transition-all duration-500" />
 
                 {/* Top Right Badge */}
-                <div className="absolute top-4 right-4">
+                {/* <div className="absolute top-4 right-4">
                   <span className="px-4 py-1.5 text-xs font-semibold bg-primary text-primary-foreground rounded-full shadow-lg">
                     {project.category}
                   </span>
-                </div>
+                </div> */}
 
                 {/* Year */}
-                <div className="absolute top-4 left-4">
+                {/* <div className="absolute top-4 left-4">
                   <span className="text-white text-sm font-bold bg-black/50 px-3 py-1.5 rounded-lg backdrop-blur-sm">
                     {project.year}
                   </span>
-                </div>
+                </div> */}
 
                 {/* View Link Icon */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -241,7 +203,7 @@ export function Projects() {
               <p className="text-foreground/70 mb-6 max-w-2xl mx-auto">
                 Let&apos;s collaborate and create something amazing for your business
               </p>
-              <button 
+              <button
                 onClick={() => {
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
                 }}

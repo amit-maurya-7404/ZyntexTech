@@ -15,7 +15,7 @@ export function Navigation() {
     { label: 'Solutions', href: '#solutions' },
     { label: 'Services', href: '#services' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Pricing', href: '#pricing' },
+    // { label: 'Pricing', href: '#pricing' },
     { label: 'Contact Us', href: '#contact' },
     { label: 'Team', href: '#team' },
   ];
@@ -53,7 +53,7 @@ export function Navigation() {
           <div className="hidden md:block">
             <button 
               onClick={handleContactClick}
-              className="px-6 py-2 bg-gradient-to-r from-primary to-secondary text-primary-foreground rounded-full font-medium hover:shadow-lg hover:shadow-primary/40 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 cursor-pointer"
+              className="px-6 py-2 text-white bg-gradient-to-r from-primary to-secondary text-primary-foreground rounded-full font-medium hover:shadow-lg hover:shadow-primary/40 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 cursor-pointer"
             >
               Contact Us
             </button>

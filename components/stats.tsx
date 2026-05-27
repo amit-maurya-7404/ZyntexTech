@@ -5,9 +5,9 @@ import { useCounter } from '@/hooks/use-counter'
 
 const stats = [
   { label: 'Enterprise Clients', value: 15, suffix: '+' },
-  { label: 'Years Experience', value: 3, suffix: '+' },
+  { label: 'Years Experience', value: 4, suffix: '+' },
   { label: 'Projects Delivered', value: 15, suffix: '+' },
-  { label: 'Team Members', value: 2, suffix: '+' },
+  { label: 'Team Members', value: 4, suffix: '+' },
 ]
 
 function StatCard({ label, value, suffix, isVisible }: { label: string; value: number; suffix: string; isVisible: boolean }) {
@@ -17,11 +17,11 @@ function StatCard({ label, value, suffix, isVisible }: { label: string; value: n
     <div className="group relative overflow-hidden rounded-xl border border-border/30 bg-card/50 backdrop-blur-sm p-8 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       <div className="relative z-10">
-        <div className={`text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary mb-2 transform transition-all duration-700 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'}`}>
+        <div className={`text-4xl md:text-5xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary mb-2 transform transition-all duration-700 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'}`}>
           {count}
           <span className="text-2xl">{suffix}</span>
         </div>
-        <p className="text-foreground/60 text-sm md:text-base">{label}</p>
+        <p className="text-foreground/60 text-center text-sm md:text-base">{label}</p>
       </div>
     </div>
   )
@@ -51,7 +51,7 @@ export function Stats() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {stats.map((stat, index) => (
             <div
               key={stat.label}

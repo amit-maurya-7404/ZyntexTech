@@ -1,10 +1,41 @@
+import { Facebook, Instagram, Linkedin } from 'lucide-react'
+
+
+
 export function Team() {
+
+
+
   const team = [
     {
       name: 'Amit Maurya',
       role: 'Founder',
-      bio: '3+ years of experience in Full Stack Development.',
-      expertise: ['Full Stack Development'],
+      // bio: '3+ years of experience in Full Stack Development.',
+      social: {
+        facebook: 'https://facebook.com/',
+        instagram: 'https://instagram.com/',
+        linkedin: 'https://linkedin.com/',
+      },
+    },
+    {
+      name: 'Shubham Jaiswal',
+      role: 'Senior Developer',
+      // bio: '3+ years of experience in Full Stack Development.',
+      social: {
+        facebook: 'https://facebook.com/',
+        instagram: 'https://instagram.com/',
+        linkedin: 'https://linkedin.com/',
+      },
+    },
+    {
+      name: 'Aditya Bhoravat',
+      role: 'UI/UX Designer',
+      // bio: '3+ years of experience in Full Stack Development.',
+      social: {
+        facebook: 'https://facebook.com/',
+        instagram: 'https://instagram.com/',
+        linkedin: 'https://linkedin.com/',
+      },
     },
   ];
 
@@ -40,7 +71,7 @@ export function Team() {
         </div>
 
         {/* Team Grid */}
-        <div className="grid grid-cols-1 gap-8 mb-20">
+        <div className="grid grid-cols-3 gap-8 mb-20">
           {team.map((member, index) => (
             <div key={index} className="text-center">
               <div className="w-32 h-32 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 border-2 border-primary/30 mx-auto mb-6" />
@@ -50,10 +81,38 @@ export function Team() {
               <p className="text-sm font-semibold text-primary mb-3">
                 {member.role}
               </p>
-              <p className="text-sm text-foreground/60 mb-4 leading-relaxed">
+              {/* <p className="text-sm text-foreground/60 mb-4 leading-relaxed">
                 {member.bio}
-              </p>
-              <div className="flex flex-wrap gap-2 justify-center">
+              </p> */}
+              <div className="flex justify-center gap-4 mt-4">
+                <a
+                  href={member.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full bg-primary/10 hover:bg-primary hover:text-white transition-all"
+                >
+                  <Facebook className="w-5 h-5" />
+                </a>
+
+                <a
+                  href={member.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full bg-primary/10 hover:bg-primary hover:text-white transition-all"
+                >
+                  <Instagram className="w-5 h-5" />
+                </a>
+
+                <a
+                  href={member.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full bg-primary/10 hover:bg-primary hover:text-white transition-all"
+                >
+                  <Linkedin className="w-5 h-5" />
+                </a>
+              </div>
+              {/* <div className="flex flex-wrap gap-2 justify-center">
                 {member.expertise.map((skill) => (
                   <span
                     key={skill}
@@ -62,13 +121,13 @@ export function Team() {
                     {skill}
                   </span>
                 ))}
-              </div>
+              </div> */}
             </div>
           ))}
         </div>
 
         {/* Testimonials */}
-        <div className="border-t border-border/50 pt-16">
+        {/* <div className="border-t border-border/50 pt-16">
           <h3 className="text-2xl font-bold text-foreground text-center mb-12">
             What Clients Say
           </h3>
@@ -95,7 +154,7 @@ export function Team() {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );

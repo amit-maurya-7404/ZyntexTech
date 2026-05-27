@@ -2,12 +2,12 @@
 import Image from 'next/image'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 import { useState } from 'react'
-import { 
-  Palette, 
-  Code, 
-  Search, 
-  Zap, 
-  Sparkles, 
+import {
+  Palette,
+  Code,
+  Search,
+  Zap,
+  Sparkles,
   PenTool,
   ArrowRight,
   CheckCircle2
@@ -130,12 +130,11 @@ export function Services() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl opacity-20" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="mx-auto max-w-   px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div
-          className={`text-center space-y-4 mb-20 transform transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`text-center space-y-4 mb-20 transform transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
         >
           <div className="inline-block">
             <span className="px-4 py-2 rounded-full text-sm font-semibold text-primary bg-primary/10 border border-primary/20 inline-block">
@@ -157,30 +156,29 @@ export function Services() {
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mb-20">
           {services.map((service, index) => {
             const IconComponent = service.icon
-            
+
             return (
               <div
                 key={service.id}
                 onClick={() => setSelectedService(selectedService === service.id ? null : service.id)}
                 onMouseEnter={() => setHoveredService(service.id)}
                 onMouseLeave={() => setHoveredService(null)}
-                className={`group relative h-full transform transition-all duration-500 cursor-pointer ${
-                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                }`}
+                className={`group relative h-full transform transition-all duration-500 cursor-pointer ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                  }`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {/* Card Background */}
-                <div className={`h-full p-8 rounded-2xl border border-border/50 backdrop-blur-sm transition-all duration-500 ${
-                  hoveredService === service.id || selectedService === service.id
+                <div className={`h-full p-8 rounded-2xl border border-border/50 backdrop-blur-sm transition-all duration-500 ${hoveredService === service.id || selectedService === service.id
                     ? 'bg-card/80 border-primary/50 shadow-2xl shadow-primary/20'
                     : 'bg-card/30 hover:bg-card/50 border-border/30'
-                }`}>
-                  
+                  }`}>
+
                   {/* Icon Container */}
-                  <div className={`relative w-14 h-14 mb-6 rounded-xl flex items-center justify-center transition-all duration-500 ${
-                    service.bgColor
-                  } group-hover:scale-110`}>
-                    <IconComponent className={`w-7 h-7 text-transparent bg-clip-text bg-gradient-to-r ${service.color}`} />
+                  <div className={`relative w-14 h-14 mb-6 rounded-xl flex items-center justify-center transition-all duration-500 ${service.bgColor
+                    } group-hover:scale-110`}>
+                    <div className={`bg-gradient-to-r ${service.color} p-2 rounded-lg`}>
+                      <IconComponent className="w-7 h-7 text-white" />
+                    </div>
                   </div>
 
                   {/* Title */}
@@ -189,16 +187,14 @@ export function Services() {
                   </h3>
 
                   {/* Description */}
-                  <p className={`text-foreground/60 leading-relaxed mb-6 transition-all duration-500 ${
-                    selectedService === service.id ? 'line-clamp-none' : 'line-clamp-2'
-                  }`}>
+                  <p className={`text-foreground/60 leading-relaxed mb-6 transition-all duration-500 ${selectedService === service.id ? 'line-clamp-none' : 'line-clamp-2'
+                    }`}>
                     {selectedService === service.id ? service.fullDescription : service.description}
                   </p>
 
                   {/* Features List - Expandable */}
-                  <div className={`space-y-3 mb-6 transition-all duration-500 overflow-hidden ${
-                    selectedService === service.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                  }`}>
+                  <div className={`space-y-3 mb-6 transition-all duration-500 overflow-hidden ${selectedService === service.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    }`}>
                     {service.points.map((point, idx) => (
                       <div
                         key={idx}
@@ -223,9 +219,8 @@ export function Services() {
                   </button>
 
                   {/* Expand Indicator */}
-                  <div className={`absolute top-6 right-6 text-2xl transition-all duration-500 ${
-                    selectedService === service.id ? 'rotate-180' : 'rotate-0'
-                  }`}>
+                  <div className={`absolute top-6 right-6 text-2xl transition-all duration-500 ${selectedService === service.id ? 'rotate-180' : 'rotate-0'
+                    }`}>
                     {selectedService !== service.id && '↓'}
                   </div>
                 </div>
@@ -235,7 +230,7 @@ export function Services() {
         </div>
 
         {/* Additional Info Section */}
-        <div className={`transform transition-all duration-700 ${
+        {/* <div className={`transform transition-all duration-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
           <div className="relative rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/5 via-secondary/5 to-transparent p-8 md:p-12">
@@ -254,7 +249,7 @@ export function Services() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   )
